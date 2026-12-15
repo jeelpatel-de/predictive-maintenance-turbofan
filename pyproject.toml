@@ -1,0 +1,16 @@
+[project]
+name = "pdm"
+version = "1.0.0"
+description = "Remaining-useful-life prediction and maintenance planning for turbofan engines (NASA C-MAPSS)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
