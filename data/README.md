@@ -23,6 +23,22 @@ Each row is one engine at one cycle (one flight): engine number, cycle, 3 operat
 (altitude, Mach number, throttle resolver angle) and 21 sensor readings. Training engines run until
 failure. Test engines stop before failure; `RUL_FD00x.txt` holds their true remaining useful life.
 
+**Excel version:** [`CMAPSS_training_data.xlsx`](CMAPSS_training_data.xlsx), written by `make_excel.py`, holds the
+same training data for anyone who prefers a spreadsheet:
+
+| Sheet | Contents |
+|---|---|
+| README | What the workbook holds, how the data was used, source and citation |
+| Datasets | The four datasets side by side, and the test scores of the selected model |
+| Columns | Every column with its sensor name, unit, and whether the model uses it |
+| Flight regimes | The six operating points (altitude, Mach number, throttle) and the rows in each |
+| Train FD001 to Train FD004 | All 160,359 training rows (709 engines), with the remaining-life label |
+| Engines | One row per training engine with its life in cycles |
+| Test results | The prediction, 80% / 90% interval and error for each of the 707 test engines |
+
+The flight regime, the remaining-life label and every score are Excel formulas, so they can be traced and
+checked without Python. The test-engine sensor data stays in `test_FD00x.txt.gz`.
+
 SHA-256 of the original (uncompressed) files, to check a fresh download:
 
 | File | SHA-256 (first 16 hex digits) |

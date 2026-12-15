@@ -46,6 +46,11 @@ Every row is one engine at one cycle (one flight): 3 operating settings and 21 s
 pressures, shaft speeds, flows). Training engines run until they fail. Test engines stop at some point before
 failure, and NASA gives their true remaining life. The data is stored compressed in [`data/`](data/).
 
+Prefer Excel? [`data/CMAPSS_training_data.xlsx`](data/CMAPSS_training_data.xlsx) holds every training row
+(709 engines, 160,359 cycles) with the remaining-life label the models learned from, a data dictionary with
+sensor names and units, the six flight regimes, and the prediction for each of the 707 test engines. Labels
+and scores are Excel formulas, so the test results below can be checked without Python.
+
 ## Method
 
 ```
@@ -206,6 +211,7 @@ pip install -r requirements-train.txt   # PyTorch CPU: pip install torch --index
 
 python run_experiments.py    # trains every model, about 35 min on a 4-core laptop CPU, writes results/
 python make_figures.py       # redraws results/figures/
+python make_excel.py         # rebuilds data/CMAPSS_training_data.xlsx
 streamlit run streamlit_app.py   # fleet dashboard
 pytest                       # 18 unit tests (also run by GitHub Actions on every push)
 ```
@@ -239,6 +245,7 @@ src/pdm/
   metrics.py       RMSE, MAE, NASA score, interval coverage
 run_experiments.py all experiments, writes results/metrics.json and predictions
 make_figures.py    every figure in results/figures/
+make_excel.py      the training data and test results as an Excel workbook
 streamlit_app.py   fleet health dashboard
 tests/             unit tests: no look-ahead, regime mapping, costs, intervals, CNN
 MODEL_CARD.md      intended use, evaluation and limits of the models
