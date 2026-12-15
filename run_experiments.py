@@ -204,7 +204,8 @@ def main(quick: bool = False) -> None:
     metrics["fleet"]["maintenance"] = fleet
 
     (RESULTS / "metrics.json").write_text(json.dumps(metrics, indent=2))
-    allp.round(2).to_csv(RESULTS / "test_predictions.csv.gz", index=False)
+    # 4 decimals keep every score exact when recomputed from this file (make_excel.py does that in Excel)
+    allp.round(4).to_csv(RESULTS / "test_predictions.csv.gz", index=False)
     keep = ["subset", "engine_id", "cycle", "rul", "rul_capped", "life"]
     pd.concat([train[keep], oof.round(2)], axis=1).to_csv(RESULTS / "oof_predictions.csv.gz", index=False)
     print("saved results/metrics.json, results/test_predictions.csv.gz, results/oof_predictions.csv.gz")
