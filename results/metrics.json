@@ -1,0 +1,958 @@
+{
+  "setup": {
+    "rul_cap": 125,
+    "cv_folds": 5,
+    "cv_scored_on": "last 150 cycles of each held-out engine",
+    "test_scored_on": "last recorded cycle of each test engine (NASA protocol)",
+    "train_engines": 709,
+    "train_cycles": 160359,
+    "test_engines": 707,
+    "test_cycles": 104897,
+    "python": "3.11.18",
+    "quick": false
+  },
+  "subsets": {
+    "FD001": {
+      "info": {
+        "conditions": 1,
+        "fault_modes": "HPC degradation",
+        "train_engines": 100,
+        "test_engines": 100
+      },
+      "models": {
+        "ridge": {
+          "cv": {
+            "rmse": 16.538673370101744,
+            "mae": 13.379275499952273,
+            "nasa_score": 67626.82860132217,
+            "n": 14931
+          },
+          "test": {
+            "rmse": 15.662305928224512,
+            "mae": 12.810801612771147,
+            "nasa_score": 381.7848495755361,
+            "n": 100
+          }
+        },
+        "hgb": {
+          "cv": {
+            "rmse": 15.097670484973746,
+            "mae": 10.769707229549397,
+            "nasa_score": 67784.198405113,
+            "n": 14931
+          },
+          "test": {
+            "rmse": 13.172114146737018,
+            "mae": 9.697906082155335,
+            "nasa_score": 282.8891746575643,
+            "n": 100
+          }
+        },
+        "cnn": {
+          "cv": {
+            "rmse": 16.553828071594925,
+            "mae": 12.482536152210285,
+            "nasa_score": 82897.46831455869,
+            "n": 14931
+          },
+          "test": {
+            "rmse": 14.438474952302062,
+            "mae": 10.622964531183243,
+            "nasa_score": 356.98705691780185,
+            "n": 100
+          }
+        },
+        "ensemble": {
+          "cv": {
+            "rmse": 14.736296910118117,
+            "mae": 10.943060023782518,
+            "nasa_score": 58795.55768096711,
+            "n": 14931
+          },
+          "test": {
+            "rmse": 13.116421313518273,
+            "mae": 9.329430726151951,
+            "nasa_score": 279.0193183229622,
+            "n": 100
+          }
+        },
+        "pooled_hgb": {
+          "cv": {
+            "rmse": 14.46973707105309,
+            "mae": 10.404317892137989,
+            "nasa_score": 60450.82879195253,
+            "n": 14931
+          },
+          "test": {
+            "rmse": 13.327163619802457,
+            "mae": 9.380801667429408,
+            "nasa_score": 356.36830113490424,
+            "n": 100
+          }
+        },
+        "pooled_cnn": {
+          "cv": {
+            "rmse": 15.95798235248027,
+            "mae": 11.932208789655604,
+            "nasa_score": 87313.79483883825,
+            "n": 14931
+          },
+          "test": {
+            "rmse": 14.672730856395985,
+            "mae": 10.206927752494812,
+            "nasa_score": 488.8964185767935,
+            "n": 100
+          }
+        },
+        "pooled_ensemble": {
+          "cv": {
+            "rmse": 14.363566011008386,
+            "mae": 10.57141343591401,
+            "nasa_score": 59923.33790313897,
+            "n": 14931
+          },
+          "test": {
+            "rmse": 13.318415335691624,
+            "mae": 9.219749604258787,
+            "nasa_score": 350.52439319125205,
+            "n": 100
+          }
+        }
+      },
+      "selected": "pooled_ensemble",
+      "intervals": {
+        "80": {
+          "test_coverage": 0.79,
+          "mean_width": 28.30986000284448,
+          "half_width_by_bin": [
+            5.06,
+            10.33,
+            18.71,
+            28.67,
+            14.78
+          ]
+        },
+        "90": {
+          "test_coverage": 0.89,
+          "mean_width": 37.03896985150315,
+          "half_width_by_bin": [
+            6.51,
+            12.86,
+            23.77,
+            32.99,
+            20.86
+          ]
+        }
+      },
+      "maintenance": {
+        "Run to failure": {
+          "failures": 100,
+          "planned": 0,
+          "cycles_flown": 20631.0,
+          "life_used": 1.0,
+          "total_cost": 1000.0,
+          "cost_per_1000_cycles": 48.47074790364015
+        },
+        "Fixed interval": {
+          "failures": 1,
+          "planned": 99,
+          "cycles_flown": 13044.0,
+          "life_used": 0.6322524356550822,
+          "total_cost": 109.0,
+          "cost_per_1000_cycles": 8.356332413370131
+        },
+        "Predictive": {
+          "failures": 2,
+          "planned": 98,
+          "cycles_flown": 19654.0,
+          "life_used": 0.9526440792981435,
+          "total_cost": 118.0,
+          "cost_per_1000_cycles": 6.0038668973237
+        },
+        "tuned": {
+          "interval": [
+            134,
+            127
+          ],
+          "threshold": [
+            18.0,
+            22.0
+          ]
+        },
+        "engines": 100,
+        "saving_vs_fixed": 0.28151890083770315,
+        "saving_vs_run_to_failure": 0.8761342220413147
+      },
+      "sensitivity": [
+        {
+          "failure_cost": 2,
+          "saving_vs_fixed": 0.2780865990989919,
+          "saving_vs_run_to_failure": 0.4646479088226315
+        },
+        {
+          "failure_cost": 3,
+          "saving_vs_fixed": 0.30567387227609066,
+          "saving_vs_run_to_failure": 0.6361005393304162
+        },
+        {
+          "failure_cost": 5,
+          "saving_vs_fixed": 0.33205527046475447,
+          "saving_vs_run_to_failure": 0.7732626437366439
+        },
+        {
+          "failure_cost": 7.5,
+          "saving_vs_fixed": 0.29581191227962056,
+          "saving_vs_run_to_failure": 0.8418436959397578
+        },
+        {
+          "failure_cost": 10,
+          "saving_vs_fixed": 0.28151890083770315,
+          "saving_vs_run_to_failure": 0.8761342220413147
+        },
+        {
+          "failure_cost": 15,
+          "saving_vs_fixed": 0.25481353735412104,
+          "saving_vs_run_to_failure": 0.9104247481428717
+        },
+        {
+          "failure_cost": 20,
+          "saving_vs_fixed": 0.2303523220624365,
+          "saving_vs_run_to_failure": 0.9275700111936501
+        },
+        {
+          "failure_cost": 30,
+          "saving_vs_fixed": 0.18711854619806367,
+          "saving_vs_run_to_failure": 0.9447152742444286
+        },
+        {
+          "failure_cost": 50,
+          "saving_vs_fixed": 0.11806056864289116,
+          "saving_vs_run_to_failure": 0.9584314846850513
+        }
+      ]
+    },
+    "FD002": {
+      "info": {
+        "conditions": 6,
+        "fault_modes": "HPC degradation",
+        "train_engines": 260,
+        "test_engines": 259
+      },
+      "models": {
+        "ridge": {
+          "cv": {
+            "rmse": 17.804939319839647,
+            "mae": 14.047401908147979,
+            "nasa_score": 229941.808614805,
+            "n": 38856
+          },
+          "test": {
+            "rmse": 16.21253629613398,
+            "mae": 12.924900813790934,
+            "nasa_score": 1164.0637362078073,
+            "n": 259
+          }
+        },
+        "hgb": {
+          "cv": {
+            "rmse": 16.34819100673351,
+            "mae": 11.76945025618322,
+            "nasa_score": 223865.36949664584,
+            "n": 38856
+          },
+          "test": {
+            "rmse": 14.057194908535266,
+            "mae": 10.119961774148749,
+            "nasa_score": 976.6251868741513,
+            "n": 259
+          }
+        },
+        "cnn": {
+          "cv": {
+            "rmse": 18.09425774424417,
+            "mae": 13.560086673826657,
+            "nasa_score": 375761.05262644694,
+            "n": 38856
+          },
+          "test": {
+            "rmse": 15.527980895479969,
+            "mae": 11.823712007347567,
+            "nasa_score": 1108.8651454232192,
+            "n": 259
+          }
+        },
+        "ensemble": {
+          "cv": {
+            "rmse": 16.240193388710622,
+            "mae": 11.990065772012095,
+            "nasa_score": 235510.45800273117,
+            "n": 38856
+          },
+          "test": {
+            "rmse": 13.686272644252202,
+            "mae": 10.382324648789147,
+            "nasa_score": 782.9752145990624,
+            "n": 259
+          }
+        },
+        "pooled_hgb": {
+          "cv": {
+            "rmse": 15.929079897937552,
+            "mae": 11.503845970592726,
+            "nasa_score": 212258.32994527827,
+            "n": 38856
+          },
+          "test": {
+            "rmse": 13.957039983679111,
+            "mae": 10.294322280858928,
+            "nasa_score": 883.1696657532211,
+            "n": 259
+          }
+        },
+        "pooled_cnn": {
+          "cv": {
+            "rmse": 17.9003468276823,
+            "mae": 13.106008150817956,
+            "nasa_score": 413625.9022608141,
+            "n": 38856
+          },
+          "test": {
+            "rmse": 14.284156854399521,
+            "mae": 10.150555116329414,
+            "nasa_score": 1082.1798428459888,
+            "n": 259
+          }
+        },
+        "pooled_ensemble": {
+          "cv": {
+            "rmse": 16.056069198813674,
+            "mae": 11.73174800859156,
+            "nasa_score": 240153.98416992283,
+            "n": 38856
+          },
+          "test": {
+            "rmse": 13.15946421208453,
+            "mae": 9.653672086854398,
+            "nasa_score": 791.8923130391495,
+            "n": 259
+          }
+        },
+        "hgb_no_regime_norm": {
+          "cv": {
+            "rmse": 18.998815401983183,
+            "mae": 14.043598498814438,
+            "nasa_score": 352921.89055473777,
+            "n": 38856
+          },
+          "test": {
+            "rmse": 16.09966720570614,
+            "mae": 12.127402653381967,
+            "nasa_score": 1230.4586327810666,
+            "n": 259
+          }
+        }
+      },
+      "selected": "pooled_hgb",
+      "intervals": {
+        "80": {
+          "test_coverage": 0.803088803088803,
+          "mean_width": 31.08586392278922,
+          "half_width_by_bin": [
+            5.69,
+            12.63,
+            21.67,
+            30.74,
+            13.74
+          ]
+        },
+        "90": {
+          "test_coverage": 0.8918918918918919,
+          "mean_width": 41.091356430682666,
+          "half_width_by_bin": [
+            7.53,
+            16.32,
+            27.61,
+            35.99,
+            20.63
+          ]
+        }
+      },
+      "maintenance": {
+        "Run to failure": {
+          "failures": 260,
+          "planned": 0,
+          "cycles_flown": 53759.0,
+          "life_used": 1.0,
+          "total_cost": 2600.0,
+          "cost_per_1000_cycles": 48.36399486597593
+        },
+        "Fixed interval": {
+          "failures": 2,
+          "planned": 258,
+          "cycles_flown": 33663.0,
+          "life_used": 0.6261835227589799,
+          "total_cost": 278.0,
+          "cost_per_1000_cycles": 8.258325164126786
+        },
+        "Predictive": {
+          "failures": 1,
+          "planned": 259,
+          "cycles_flown": 50565.0,
+          "life_used": 0.9405866924607973,
+          "total_cost": 269.0,
+          "cost_per_1000_cycles": 5.3198852961534655
+        },
+        "tuned": {
+          "interval": [
+            127,
+            132
+          ],
+          "threshold": [
+            23.0,
+            22.0
+          ]
+        },
+        "engines": 260,
+        "saving_vs_fixed": 0.35581547221433774,
+        "saving_vs_run_to_failure": 0.89000318706311
+      },
+      "sensitivity": [
+        {
+          "failure_cost": 2,
+          "saving_vs_fixed": 0.2928507861168793,
+          "saving_vs_run_to_failure": 0.4663723387262396
+        },
+        {
+          "failure_cost": 3,
+          "saving_vs_fixed": 0.30037192859375195,
+          "saving_vs_run_to_failure": 0.6428851921999357
+        },
+        {
+          "failure_cost": 5,
+          "saving_vs_fixed": 0.33615313622729814,
+          "saving_vs_run_to_failure": 0.7840954749788924
+        },
+        {
+          "failure_cost": 7.5,
+          "saving_vs_fixed": 0.36327139685193677,
+          "saving_vs_run_to_failure": 0.8547006163683708
+        },
+        {
+          "failure_cost": 10,
+          "saving_vs_fixed": 0.35581547221433774,
+          "saving_vs_run_to_failure": 0.89000318706311
+        },
+        {
+          "failure_cost": 15,
+          "saving_vs_fixed": 0.3666250535614227,
+          "saving_vs_run_to_failure": 0.9253057577578492
+        },
+        {
+          "failure_cost": 20,
+          "saving_vs_fixed": 0.3767091596503138,
+          "saving_vs_run_to_failure": 0.9429570431052188
+        },
+        {
+          "failure_cost": 30,
+          "saving_vs_fixed": 0.39497471030189046,
+          "saving_vs_run_to_failure": 0.9606083284525884
+        },
+        {
+          "failure_cost": 50,
+          "saving_vs_fixed": 0.42538328066038134,
+          "saving_vs_run_to_failure": 0.974729356730484
+        }
+      ]
+    },
+    "FD003": {
+      "info": {
+        "conditions": 1,
+        "fault_modes": "HPC + fan degradation",
+        "train_engines": 100,
+        "test_engines": 100
+      },
+      "models": {
+        "ridge": {
+          "cv": {
+            "rmse": 17.539297214632782,
+            "mae": 14.176579746596207,
+            "nasa_score": 80145.39213835067,
+            "n": 14992
+          },
+          "test": {
+            "rmse": 16.24853999399408,
+            "mae": 13.600916748925464,
+            "nasa_score": 467.14873814278917,
+            "n": 100
+          }
+        },
+        "hgb": {
+          "cv": {
+            "rmse": 14.467550737027883,
+            "mae": 9.983746071990275,
+            "nasa_score": 60406.12995931077,
+            "n": 14992
+          },
+          "test": {
+            "rmse": 14.155379383617293,
+            "mae": 10.065988693244691,
+            "nasa_score": 374.7939317788297,
+            "n": 100
+          }
+        },
+        "cnn": {
+          "cv": {
+            "rmse": 17.260221847347314,
+            "mae": 12.537986383020476,
+            "nasa_score": 130957.30928107875,
+            "n": 14992
+          },
+          "test": {
+            "rmse": 15.000417342507275,
+            "mae": 10.938780937194824,
+            "nasa_score": 567.8406742589899,
+            "n": 100
+          }
+        },
+        "ensemble": {
+          "cv": {
+            "rmse": 14.611004845477575,
+            "mae": 10.501057610169427,
+            "nasa_score": 63392.3050486664,
+            "n": 14992
+          },
+          "test": {
+            "rmse": 13.12897423251742,
+            "mae": 9.55973298338214,
+            "nasa_score": 344.8700816086399,
+            "n": 100
+          }
+        },
+        "pooled_hgb": {
+          "cv": {
+            "rmse": 13.269738203936992,
+            "mae": 9.36585496076529,
+            "nasa_score": 50066.37354264244,
+            "n": 14992
+          },
+          "test": {
+            "rmse": 13.234618694496973,
+            "mae": 9.712178407548109,
+            "nasa_score": 345.3418249298778,
+            "n": 100
+          }
+        },
+        "pooled_cnn": {
+          "cv": {
+            "rmse": 15.929115597506492,
+            "mae": 12.013469345886518,
+            "nasa_score": 84217.95702179431,
+            "n": 14992
+          },
+          "test": {
+            "rmse": 16.373887123192716,
+            "mae": 11.161225600242615,
+            "nasa_score": 1490.7493539814247,
+            "n": 100
+          }
+        },
+        "pooled_ensemble": {
+          "cv": {
+            "rmse": 13.595782951867573,
+            "mae": 10.074817259956738,
+            "nasa_score": 52295.754539218935,
+            "n": 14992
+          },
+          "test": {
+            "rmse": 13.83303403353815,
+            "mae": 9.772986849094229,
+            "nasa_score": 547.2338410981229,
+            "n": 100
+          }
+        }
+      },
+      "selected": "pooled_hgb",
+      "intervals": {
+        "80": {
+          "test_coverage": 0.72,
+          "mean_width": 25.47639970443036,
+          "half_width_by_bin": [
+            4.38,
+            9.21,
+            15.95,
+            26.93,
+            9.01
+          ]
+        },
+        "90": {
+          "test_coverage": 0.84,
+          "mean_width": 35.287247926866364,
+          "half_width_by_bin": [
+            5.93,
+            12.15,
+            21.94,
+            31.63,
+            15.65
+          ]
+        }
+      },
+      "maintenance": {
+        "Run to failure": {
+          "failures": 100,
+          "planned": 0,
+          "cycles_flown": 24720.0,
+          "life_used": 1.0,
+          "total_cost": 1000.0,
+          "cost_per_1000_cycles": 40.45307443365696
+        },
+        "Fixed interval": {
+          "failures": 1,
+          "planned": 99,
+          "cycles_flown": 14499.0,
+          "life_used": 0.5865291262135922,
+          "total_cost": 109.0,
+          "cost_per_1000_cycles": 7.517759845506586
+        },
+        "Predictive": {
+          "failures": 1,
+          "planned": 99,
+          "cycles_flown": 23884.0,
+          "life_used": 0.9661812297734628,
+          "total_cost": 109.0,
+          "cost_per_1000_cycles": 4.5637246692346345
+        },
+        "tuned": {
+          "interval": [
+            144,
+            146
+          ],
+          "threshold": [
+            18.0,
+            19.0
+          ]
+        },
+        "engines": 100,
+        "saving_vs_fixed": 0.3929408809244682,
+        "saving_vs_run_to_failure": 0.8871847261765198
+      },
+      "sensitivity": [
+        {
+          "failure_cost": 2,
+          "saving_vs_fixed": 0.3656456966245947,
+          "saving_vs_run_to_failure": 0.47732373136828
+        },
+        {
+          "failure_cost": 3,
+          "saving_vs_fixed": 0.3999345895096742,
+          "saving_vs_run_to_failure": 0.6480991458717134
+        },
+        {
+          "failure_cost": 5,
+          "saving_vs_fixed": 0.3929408809244683,
+          "saving_vs_run_to_failure": 0.7847194774744599
+        },
+        {
+          "failure_cost": 7.5,
+          "saving_vs_fixed": 0.3929408809244683,
+          "saving_vs_run_to_failure": 0.8530296432758332
+        },
+        {
+          "failure_cost": 10,
+          "saving_vs_fixed": 0.3929408809244682,
+          "saving_vs_run_to_failure": 0.8871847261765198
+        },
+        {
+          "failure_cost": 15,
+          "saving_vs_fixed": 0.3929408809244682,
+          "saving_vs_run_to_failure": 0.9213398090772065
+        },
+        {
+          "failure_cost": 20,
+          "saving_vs_fixed": 0.3929408809244683,
+          "saving_vs_run_to_failure": 0.9384173505275498
+        },
+        {
+          "failure_cost": 30,
+          "saving_vs_fixed": 0.3929408809244682,
+          "saving_vs_run_to_failure": 0.9554948919778932
+        },
+        {
+          "failure_cost": 50,
+          "saving_vs_fixed": 0.3929408809244683,
+          "saving_vs_run_to_failure": 0.9691569251381678
+        }
+      ]
+    },
+    "FD004": {
+      "info": {
+        "conditions": 6,
+        "fault_modes": "HPC + fan degradation",
+        "train_engines": 249,
+        "test_engines": 248
+      },
+      "models": {
+        "ridge": {
+          "cv": {
+            "rmse": 19.72322350095956,
+            "mae": 15.764222854922837,
+            "nasa_score": 355888.27593315823,
+            "n": 37261
+          },
+          "test": {
+            "rmse": 19.17548542924552,
+            "mae": 15.014011839969857,
+            "nasa_score": 1860.9662548561832,
+            "n": 248
+          }
+        },
+        "hgb": {
+          "cv": {
+            "rmse": 16.754707316428693,
+            "mae": 12.03749694965069,
+            "nasa_score": 252652.65483036742,
+            "n": 37261
+          },
+          "test": {
+            "rmse": 15.10402242384882,
+            "mae": 10.828959834810238,
+            "nasa_score": 1018.3507595843438,
+            "n": 248
+          }
+        },
+        "cnn": {
+          "cv": {
+            "rmse": 19.177491167319054,
+            "mae": 14.0318153523369,
+            "nasa_score": 503813.1133986992,
+            "n": 37261
+          },
+          "test": {
+            "rmse": 15.437019554618336,
+            "mae": 11.349466268093355,
+            "nasa_score": 1246.8127018990372,
+            "n": 248
+          }
+        },
+        "ensemble": {
+          "cv": {
+            "rmse": 16.921025104160176,
+            "mae": 12.423596344872907,
+            "nasa_score": 260168.01773749152,
+            "n": 37261
+          },
+          "test": {
+            "rmse": 14.515228546664233,
+            "mae": 10.676770357634167,
+            "nasa_score": 968.8204338844977,
+            "n": 248
+          }
+        },
+        "pooled_hgb": {
+          "cv": {
+            "rmse": 16.136868783616773,
+            "mae": 11.568996232278646,
+            "nasa_score": 224535.86581266043,
+            "n": 37261
+          },
+          "test": {
+            "rmse": 14.904172661618128,
+            "mae": 10.544780320890412,
+            "nasa_score": 961.3837503555653,
+            "n": 248
+          }
+        },
+        "pooled_cnn": {
+          "cv": {
+            "rmse": 17.599769448416527,
+            "mae": 12.981101758969153,
+            "nasa_score": 332953.0447325928,
+            "n": 37261
+          },
+          "test": {
+            "rmse": 15.636740956804317,
+            "mae": 11.125420505962063,
+            "nasa_score": 1357.7959367574463,
+            "n": 248
+          }
+        },
+        "pooled_ensemble": {
+          "cv": {
+            "rmse": 15.981595470024407,
+            "mae": 11.716235696455012,
+            "nasa_score": 222418.66476609092,
+            "n": 37261
+          },
+          "test": {
+            "rmse": 14.35845201234334,
+            "mae": 10.319578712819785,
+            "nasa_score": 987.4635120660628,
+            "n": 248
+          }
+        },
+        "hgb_no_regime_norm": {
+          "cv": {
+            "rmse": 20.436601282001774,
+            "mae": 15.136167567995052,
+            "nasa_score": 500488.20987470786,
+            "n": 37261
+          },
+          "test": {
+            "rmse": 18.722299934714624,
+            "mae": 13.620915151821585,
+            "nasa_score": 2192.3881455377473,
+            "n": 248
+          }
+        }
+      },
+      "selected": "pooled_ensemble",
+      "intervals": {
+        "80": {
+          "test_coverage": 0.7661290322580645,
+          "mean_width": 29.917043568169042,
+          "half_width_by_bin": [
+            7.54,
+            12.28,
+            19.5,
+            29.89,
+            11.98
+          ]
+        },
+        "90": {
+          "test_coverage": 0.8870967741935484,
+          "mean_width": 40.30181847815643,
+          "half_width_by_bin": [
+            9.99,
+            16.07,
+            25.81,
+            35.12,
+            18.52
+          ]
+        }
+      },
+      "maintenance": {
+        "Run to failure": {
+          "failures": 249,
+          "planned": 0,
+          "cycles_flown": 61249.0,
+          "life_used": 1.0,
+          "total_cost": 2490.0,
+          "cost_per_1000_cycles": 40.65372495877484
+        },
+        "Fixed interval": {
+          "failures": 2,
+          "planned": 247,
+          "cycles_flown": 32366.0,
+          "life_used": 0.5284331172753841,
+          "total_cost": 267.0,
+          "cost_per_1000_cycles": 8.24939751591176
+        },
+        "Predictive": {
+          "failures": 2,
+          "planned": 247,
+          "cycles_flown": 54625.0,
+          "life_used": 0.8918512955313556,
+          "total_cost": 267.0,
+          "cost_per_1000_cycles": 4.887871853546911
+        },
+        "tuned": {
+          "interval": [
+            133,
+            127
+          ],
+          "threshold": [
+            28.0,
+            44.0
+          ]
+        },
+        "engines": 249,
+        "saving_vs_fixed": 0.407487414187643,
+        "saving_vs_run_to_failure": 0.879768167406468
+      },
+      "sensitivity": [
+        {
+          "failure_cost": 2,
+          "saving_vs_fixed": 0.35183582186412676,
+          "saving_vs_run_to_failure": 0.4563291078841698
+        },
+        {
+          "failure_cost": 3,
+          "saving_vs_fixed": 0.3861736830108662,
+          "saving_vs_run_to_failure": 0.6321876475909797
+        },
+        {
+          "failure_cost": 5,
+          "saving_vs_fixed": 0.4080919871754598,
+          "saving_vs_run_to_failure": 0.7741199435794016
+        },
+        {
+          "failure_cost": 7.5,
+          "saving_vs_fixed": 0.42412293414696167,
+          "saving_vs_run_to_failure": 0.842692933136053
+        },
+        {
+          "failure_cost": 10,
+          "saving_vs_fixed": 0.407487414187643,
+          "saving_vs_run_to_failure": 0.879768167406468
+        },
+        {
+          "failure_cost": 15,
+          "saving_vs_fixed": 0.4074874141876431,
+          "saving_vs_run_to_failure": 0.9168434016768829
+        },
+        {
+          "failure_cost": 20,
+          "saving_vs_fixed": 0.407487414187643,
+          "saving_vs_run_to_failure": 0.9353810188120905
+        },
+        {
+          "failure_cost": 30,
+          "saving_vs_fixed": 0.407487414187643,
+          "saving_vs_run_to_failure": 0.953918635947298
+        },
+        {
+          "failure_cost": 50,
+          "saving_vs_fixed": 0.4074874141876431,
+          "saving_vs_run_to_failure": 0.968748729655464
+        }
+      ]
+    }
+  },
+  "fleet": {
+    "test": {
+      "rmse": 13.911999624739623,
+      "mae": 10.068851191941242,
+      "nasa_score": 2566.4993959404137,
+      "n": 707
+    },
+    "coverage80": 0.7765205091937766,
+    "coverage90": 0.8826025459688827,
+    "maintenance": {
+      "Run to failure": {
+        "failures": 709,
+        "planned": 0,
+        "cycles_flown": 160359.0,
+        "cost_per_1000_cycles": 44.21329641616623
+      },
+      "Fixed interval": {
+        "failures": 6,
+        "planned": 703,
+        "cycles_flown": 93572.0,
+        "cost_per_1000_cycles": 8.154148676954645
+      },
+      "Predictive": {
+        "failures": 6,
+        "planned": 703,
+        "cycles_flown": 148728.0,
+        "cost_per_1000_cycles": 5.13017051261363
+      },
+      "saving_vs_fixed": 0.3708514872787908,
+      "saving_vs_run_to_failure": 0.883967699120986
+    }
+  },
+  "selected_models": {
+    "FD001": "pooled_ensemble",
+    "FD002": "pooled_hgb",
+    "FD003": "pooled_hgb",
+    "FD004": "pooled_ensemble"
+  }
+}
