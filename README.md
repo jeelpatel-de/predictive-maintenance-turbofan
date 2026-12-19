@@ -7,9 +7,12 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5-orange)
 ![PyTorch](https://img.shields.io/badge/PyTorch-CNN-red)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+[![Open the live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://jeel-turbofan-fleet-health.streamlit.app)
 
 Remaining-useful-life (RUL) prediction for **709 NASA turbofan engines** (160,359 flights,
 6 flight regimes, 2 fault modes), turned into maintenance decisions that a fleet operator could act on.
+
+**Try it live:** the [fleet health dashboard](https://jeel-turbofan-fleet-health.streamlit.app) shows the predicted remaining life, uncertainty range and maintenance status of every test engine. No install needed.
 
 **Results.** On the 707 test engines that the models never saw, the typical error is **13.9 cycles**
 (RMSE). The 80% prediction intervals contain the true remaining life for **78%** of them. In a
@@ -212,7 +215,7 @@ pip install -r requirements-train.txt   # PyTorch CPU: pip install torch --index
 python run_experiments.py    # trains every model, about 35 min on a 4-core laptop CPU, writes results/
 python make_figures.py       # redraws results/figures/
 python make_excel.py         # rebuilds data/CMAPSS_training_data.xlsx
-streamlit run streamlit_app.py   # fleet dashboard
+streamlit run streamlit_app.py   # fleet dashboard (also live at https://jeel-turbofan-fleet-health.streamlit.app)
 pytest                       # 18 unit tests (also run by GitHub Actions on every push)
 ```
 
